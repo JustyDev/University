@@ -1,0 +1,45 @@
++ for address in 167.130.147.180 90.221.146.229 20.39.173.210
++ echo 'Destination: 167.130.147.180'
+Destination: 167.130.147.180
++ ip netns exec lab16 timeout 15 traceroute -n -m 8 -q 1 -w 1 167.130.147.180
+traceroute to 167.130.147.180 (167.130.147.180), 8 hops max, 60 byte packets
+ 1  192.0.2.1  0.030 ms
+ 2  *
+ 3  *
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
++ for address in 167.130.147.180 90.221.146.229 20.39.173.210
++ echo 'Destination: 90.221.146.229'
+Destination: 90.221.146.229
++ ip netns exec lab16 timeout 15 traceroute -n -m 8 -q 1 -w 1 90.221.146.229
+traceroute to 90.221.146.229 (90.221.146.229), 8 hops max, 60 byte packets
+ 1  192.0.2.1  0.053 ms
+ 2  *
+ 3  *
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
++ for address in 167.130.147.180 90.221.146.229 20.39.173.210
++ echo 'Destination: 20.39.173.210'
+Destination: 20.39.173.210
++ ip netns exec lab16 timeout 15 traceroute -n -m 8 -q 1 -w 1 20.39.173.210
+traceroute to 20.39.173.210 (20.39.173.210), 8 hops max, 60 byte packets
+ 1  192.0.2.1  0.038 ms
+ 2  *
+ 3  *
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
++ ip netns exec lab16 mtr -n -r -c 2 -m 5 1.1.1.1
+Start: 2026-12-04T13:17:30+0300
+HOST: lab-vm                      Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.0.2.1                  0.0%     2    0.1   0.1   0.1   0.1   0.0
+  2.|-- 1.1.1.1                    0.0%     2    0.2   0.2   0.2   0.2   0.0
++ set +x

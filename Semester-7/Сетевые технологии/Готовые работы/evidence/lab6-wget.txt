@@ -1,0 +1,14 @@
++ cd /opt/netlab/sandbox
++ wget -q --timeout=15 https://www.debian.org/ -O debian.html
++ file debian.html
+debian.html: HTML document, ASCII text, with very long lines (332)
++ wc -c debian.html
+15863 debian.html
++ printf 'nano version\n'
+nano version
++ nano --version
++ head -3
+ GNU nano, version 8.4
+ (C) 2025 the Free Software Foundation and various contributors
+ Compiled options: --disable-libmagic --enable-utf8
++ set +x

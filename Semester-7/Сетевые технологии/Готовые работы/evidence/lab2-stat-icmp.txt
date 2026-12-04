@@ -1,0 +1,22 @@
++ ip netns exec lab16 netstat -s
++ sed -n '/^Icmp:/,/^Tcp:/p'
+Icmp:
+    31 ICMP messages received
+    0 input ICMP message failed
+    ICMP input histogram:
+        timeout in transit: 5
+        echo requests: 3
+        echo replies: 23
+    28 ICMP messages sent
+    0 ICMP messages failed
+    ICMP output histogram:
+        echo requests: 25
+        echo replies: 3
+IcmpMsg:
+        InType0: 23
+        InType8: 3
+        InType11: 5
+        OutType0: 3
+        OutType8: 25
+Tcp:
++ set +x

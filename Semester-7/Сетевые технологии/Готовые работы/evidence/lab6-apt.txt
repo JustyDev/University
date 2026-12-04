@@ -1,0 +1,14 @@
++ apt update
++ tail -14
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://deb.debian.org/debian trixie InRelease
+Hit:2 https://deb.debian.org/debian trixie-updates InRelease
+Hit:3 https://deb.debian.org/debian trixie-backports InRelease
+Hit:4 https://deb.debian.org/debian-security trixie-security InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+73 packages can be upgraded. Run 'apt list --upgradable' to see them.
++ set +x

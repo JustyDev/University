@@ -1,0 +1,12 @@
++ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1       7.7G  2.1G  5.3G  28% /
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       260Mi        96Mi       500Ki       1.7Gi       1.7Gi
+Swap:             0B          0B          0B
++ uname
+Linux
++ uname -a
+Linux lab-vm 6.12.95+deb13-cloud-arm64 #1 SMP Debian 6.12.95-1 (2026-07-04) aarch64 GNU/Linux
++ set +x

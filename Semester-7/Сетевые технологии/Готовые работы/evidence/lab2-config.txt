@@ -1,0 +1,17 @@
++ hostname
+lab-vm
++ ip netns exec lab16 ip -brief address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if3         UP             192.0.2.16/24 fe80::ff:fe00:1616/64 
++ ip netns exec lab16 ip route
+default via 192.0.2.1 dev eth0 
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.16 
++ ip netns exec lab16 cat /etc/resolv.conf
+nameserver 1.1.1.1
++ printf 'Address assignment: static; DHCP: no; WINS: not configured\n'
+Address assignment: static; DHCP: no; WINS: not configured
++ ip -n lab16 -d link show eth0
+2: eth0@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 02:00:00:00:16:16 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 2 numrxqueues 2 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
++ set +x

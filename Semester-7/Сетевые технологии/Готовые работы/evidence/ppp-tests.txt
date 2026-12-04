@@ -1,0 +1,11 @@
+test_corruption (__main__.PPPTests.test_corruption) ... ok
+test_crcmod (__main__.PPPTests.test_crcmod) ... ok
+test_hello_length (__main__.PPPTests.test_hello_length) ... ok
+test_invalid_framing (__main__.PPPTests.test_invalid_framing) ... ok
+test_reference_crc16 (__main__.PPPTests.test_reference_crc16) ... ok
+test_roundtrip (__main__.PPPTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.009s
+
+OK

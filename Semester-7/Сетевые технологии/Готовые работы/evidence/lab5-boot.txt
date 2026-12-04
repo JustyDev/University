@@ -1,0 +1,17 @@
++ cloud-init status
+status: done
++ systemd-analyze time
+Startup finished in 712ms (kernel) + 47.092s (userspace) = 47.805s 
+graphical.target reached after 2.956s in userspace.
++ findmnt -no SOURCE,FSTYPE,TARGET /
+/dev/vda1 ext4 /
++ dpkg-query -W 'linux-image*'
++ grep -v '^linux-image-generic'
+linux-image-6.12.95+deb13-cloud-arm64	6.12.95-1
+linux-image-6.12.95+deb13-cloud-arm64-unsigned	
+linux-image-cloud-arm64	6.12.95-1
++ systemctl is-active multi-user.target
+active
++ systemctl is-active ssh
+active
++ set +x

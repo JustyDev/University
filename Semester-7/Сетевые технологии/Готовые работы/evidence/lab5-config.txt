@@ -1,0 +1,30 @@
++ printf 'Debian VM: 2 vCPU / 2 GiB RAM / 8 GiB virtual disk\n'
+Debian VM: 2 vCPU / 2 GiB RAM / 8 GiB virtual disk
++ cat /etc/os-release
++ head -5
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
++ hostname
+lab-vm
++ uname -m
+aarch64
++ nproc
+2
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       226Mi       145Mi       448Ki       1.7Gi       1.7Gi
+Swap:             0B          0B          0B
++ lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+NAME     SIZE TYPE MOUNTPOINTS
+vda        8G disk 
+|-vda1   7.9G part /
+`-vda15  127M part /boot/efi
+vdb       19M disk /mnt/lima-cidata
++ systemd-detect-virt
+apple
++ systemctl is-active ssh
+active
++ set +x

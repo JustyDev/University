@@ -1,0 +1,120 @@
+Frame 1: Packet, 37 bytes on wire (296 bits), 37 bytes captured (296 bits)
+    Encapsulation type: PPP (4)
+    Arrival Time: Dec  4, 2026 13:17:44.060504000 MSK
+    UTC Arrival Time: Dec  4, 2026 10:17:44.060504000 UTC
+    Epoch Arrival Time: 1796379464.060504000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time since reference or first frame: 0.000000000 seconds]
+    Frame Number: 1
+    Frame Length: 37 bytes (296 bits)
+    Capture Length: 37 bytes (296 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: ppp:ip:udp:data]
+    Character encoding: ASCII (0)
+Point-to-Point Protocol
+    Address: 0xff
+    Control: 0x03
+    Protocol: Internet Protocol version 4 (0x0021)
+Internet Protocol Version 4, Src: 192.0.2.16, Dst: 192.0.2.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 33
+    Identification: 0x0001 (1)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0xf6b9 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 192.0.2.16
+    Destination Address: 192.0.2.1
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 16000, Dst Port: 16001
+    Source Port: 16000
+    Destination Port: 16001
+    Length: 13
+    Checksum: 0x1b2f [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (5 bytes)
+Data (5 bytes)
+
+0000  48 45 4c 4c 4f                                    HELLO
+    Data: 48454c4c4f
+    [Length: 5]
+
+Frame 2: Packet, 57 bytes on wire (456 bits), 57 bytes captured (456 bits)
+    Encapsulation type: PPP (4)
+    Arrival Time: Dec  4, 2026 13:17:44.060560000 MSK
+    UTC Arrival Time: Dec  4, 2026 10:17:44.060560000 UTC
+    Epoch Arrival Time: 1796379464.060560000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 56.000 microseconds]
+    [Time delta from previous displayed frame: 56.000 microseconds]
+    [Time since reference or first frame: 56.000 microseconds]
+    Frame Number: 2
+    Frame Length: 57 bytes (456 bits)
+    Capture Length: 57 bytes (456 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: ppp:ipv6:udp:data]
+    Character encoding: ASCII (0)
+Point-to-Point Protocol
+    Address: 0xff
+    Control: 0x03
+    Protocol: Internet Protocol version 6 (0x0057)
+Internet Protocol Version 6, Src: 2001:db8::16, Dst: 2001:db8::1
+    0110 .... = Version: 6
+    .... 0000 0000 .... .... .... .... .... = Traffic Class: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        .... 0000 00.. .... .... .... .... .... = Differentiated Services Codepoint: Default (0)
+        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+    Payload Length: 13
+    Next Header: UDP (17)
+    Hop Limit: 64
+    Source Address: 2001:db8::16
+        [Address Space: Global Unicast]
+        [Special-Purpose Allocation: Documentation]
+            [Source: False]
+            [Destination: False]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: False]
+    Destination Address: 2001:db8::1
+        [Address Space: Global Unicast]
+        [Special-Purpose Allocation: Documentation]
+            [Source: False]
+            [Destination: False]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: False]
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 16000, Dst Port: 16001
+    Source Port: 16000
+    Destination Port: 16001
+    Length: 13
+    Checksum: 0x43b8 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 1]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (5 bytes)
+Data (5 bytes)
+
+0000  48 45 4c 4c 4f                                    HELLO
+    Data: 48454c4c4f
+    [Length: 5]
+

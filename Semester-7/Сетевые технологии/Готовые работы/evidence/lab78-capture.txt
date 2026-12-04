@@ -1,0 +1,10 @@
++ cd /opt/netlab
++ sed -E 's/data=b'\''.*'\'' FCS=/data=[IP packet] FCS=/'
++ python3 ppp_capture.py
+RECEIVED: address=ff control=03 protocol=0021 data=[IP packet] FCS=981d check=OK
+RECEIVED: address=ff control=03 protocol=0057 data=[IP packet] FCS=26e5 check=OK
+SCAPY: HDLC / PPP / IP / UDP 192.0.2.16:16000 > 192.0.2.1:16001 / Raw
+UNPACK: address=ff control=03 protocol=0021 data=[IP packet] FCS=981d check=OK
+SCAPY: HDLC / PPP / IPv6 / UDP 2001:db8::16:16000 > 2001:db8::1:16001 / Raw
+UNPACK: address=ff control=03 protocol=0057 data=[IP packet] FCS=26e5 check=OK
++ set +x

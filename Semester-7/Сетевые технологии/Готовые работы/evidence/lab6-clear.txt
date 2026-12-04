@@ -1,0 +1,7 @@
++ cd /opt/netlab/sandbox
++ clear -x
+[H[2J+ printf 'Screen cleared. Current directory:\n'
+Screen cleared. Current directory:
++ pwd
+/opt/netlab/sandbox
++ set +x

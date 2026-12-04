@@ -1,0 +1,10 @@
++ cd /opt/netlab
++ python3 ppp_frame.py
+13 7e ff 03 00 21 48 45 4c 4c 4f 4f 13 7e address=ff control=03 protocol=0021 data=b'HELLO' FCS=134f check=OK
+13 7e ff 03 00 57 48 45 4c 4c 4f b4 ce 7e address=ff control=03 protocol=0057 data=b'HELLO' FCS=ceb4 check=OK
+15 7e ff 03 00 21 48 45 4c 4c 4f 00 00 f3 e8 7e address=ff control=03 protocol=0021 data=b'HELLO\x00\x00' FCS=e8f3 check=OK
+13 7e ff 03 00 21 4a 45 4c 4c 4f c7 05 7e address=ff control=03 protocol=0021 data=b'JELLO' FCS=05c7 check=OK
+address=ff control=03 protocol=0021 data=b'IELLO' FCS=134f check=ERROR
+lab16 address=ff control=03 protocol=0021 data=b'HELLO' FCS=4148 check=OK
+ppp32 address=ff control=03 protocol=0021 data=b'HELLO' FCS=ea5f5abe check=OK
++ set +x

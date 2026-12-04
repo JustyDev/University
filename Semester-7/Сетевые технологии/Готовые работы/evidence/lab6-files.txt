@@ -1,0 +1,24 @@
++ cd /opt/netlab/sandbox
++ mkdir -p source target
++ printf 'Network technologies, variant 16\n'
++ cat source/example.txt
+Network technologies, variant 16
++ file source/example.txt
+source/example.txt: ASCII text
++ touch source/empty.txt
++ cp source/example.txt target/copy.txt
++ mv target/copy.txt target/moved.txt
++ rename s/moved/renamed/ target/moved.txt
++ ls -l source target
+source:
+total 4
+-rw-r--r-- 1 root root  0 Dec  4 13:17 empty.txt
+-rw-r--r-- 1 root root 33 Dec  4 13:17 example.txt
+
+target:
+total 4
+-rw-r--r-- 1 root root 33 Dec  4 13:17 renamed.txt
++ rm source/empty.txt
++ ls source
+example.txt
++ set +x

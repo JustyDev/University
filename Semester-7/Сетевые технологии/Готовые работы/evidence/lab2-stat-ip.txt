@@ -1,0 +1,15 @@
++ ip netns exec lab16 netstat -s
++ sed -n '/^Ip:/,/^Icmp:/p'
+Ip:
+    Forwarding: 2
+    41 total packets received
+    0 forwarded
+    0 incoming packets discarded
+    31 incoming packets delivered
+    47 requests sent out
+    OutTransmits: 52
+Icmp:
++ ip netns exec lab16 netstat -antu
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
++ set +x

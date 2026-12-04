@@ -1,0 +1,36 @@
++ cd /opt/netlab/sandbox
++ pwd
+/opt/netlab/sandbox
++ alias 'll=ls -alF'
++ shopt -s expand_aliases
++ ls -alF
+total 32
+drwxrwxrwx 4 root   root     4096 Dec  4 13:17 ./
+drwxrwxrwx 4 root   root     4096 Dec  4 13:18 ../
+-rw-r--r-- 1 root   root    15863 Nov 30 22:29 debian.html
+-rw-r----- 1 nobody nogroup     0 Dec  4 13:17 permissions.txt
+drwxr-xr-x 2 root   root     4096 Dec  4 13:17 source/
+drwxr-xr-x 2 root   root     4096 Dec  4 13:17 target/
++ history -s pwd
++ history -s 'ls -alF'
++ history
+    1  pwd
+    2  ls -alF
++ MANPAGER=cat
++ man pwd
++ head -12
+PWD(1)                                                          User Commands                                                          PWD(1)
+
+NAME
+       pwd - print name of current/working directory
+
+SYNOPSIS
+       pwd [OPTION]...
+
+DESCRIPTION
+       Print the full filename of the current working directory.
+
+       -L, --logical
++ whatis pwd
+pwd (1)              - print name of current/working directory
++ set +x

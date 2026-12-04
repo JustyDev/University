@@ -1,0 +1,11 @@
++ ip netns exec lab16 netstat -su
++ sed -n '/^Udp:/,/^UdpLite:/p'
+Udp:
+    0 packets received
+    0 packets to unknown port received
+    0 packet receive errors
+    24 packets sent
+    0 receive buffer errors
+    0 send buffer errors
+UdpLite:
++ set +x

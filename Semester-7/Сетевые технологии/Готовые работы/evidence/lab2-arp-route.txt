@@ -1,0 +1,15 @@
++ ip netns exec lab16 arp -n
+Address                  HWtype  HWaddress           Flags Mask            Iface
+192.0.2.1                ether   02:00:00:00:16:01   C                     eth0
++ ip netns exec lab16 arp -s 192.0.2.254 02:00:00:00:16:fe
++ ip netns exec lab16 arp -n
+Address                  HWtype  HWaddress           Flags Mask            Iface
+192.0.2.1                ether   02:00:00:00:16:01   C                     eth0
+192.0.2.254              ether   02:00:00:00:16:fe   CM                    eth0
++ ip netns exec lab16 route -n
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         192.0.2.1       0.0.0.0         UG    0      0        0 eth0
+192.0.2.0       0.0.0.0         255.255.255.0   U     0      0        0 eth0
++ ip netns exec lab16 arp -d 192.0.2.254
++ set +x

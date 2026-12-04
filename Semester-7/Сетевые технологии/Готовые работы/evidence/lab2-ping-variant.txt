@@ -1,0 +1,31 @@
++ for address in 167.130.147.180 90.221.146.229 20.39.173.210
++ ip netns exec lab16 ping -c 3 -W 1 167.130.147.180
+PING 167.130.147.180 (167.130.147.180) 56(84) bytes of data.
+64 bytes from 167.130.147.180: icmp_seq=1 ttl=63 time=0.171 ms
+64 bytes from 167.130.147.180: icmp_seq=2 ttl=63 time=0.186 ms
+64 bytes from 167.130.147.180: icmp_seq=3 ttl=63 time=0.356 ms
+
+--- 167.130.147.180 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2018ms
+rtt min/avg/max/mdev = 0.171/0.237/0.356/0.083 ms
++ for address in 167.130.147.180 90.221.146.229 20.39.173.210
++ ip netns exec lab16 ping -c 3 -W 1 90.221.146.229
+PING 90.221.146.229 (90.221.146.229) 56(84) bytes of data.
+64 bytes from 90.221.146.229: icmp_seq=1 ttl=63 time=0.240 ms
+64 bytes from 90.221.146.229: icmp_seq=2 ttl=63 time=0.349 ms
+64 bytes from 90.221.146.229: icmp_seq=3 ttl=63 time=0.292 ms
+
+--- 90.221.146.229 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2014ms
+rtt min/avg/max/mdev = 0.240/0.293/0.349/0.044 ms
++ for address in 167.130.147.180 90.221.146.229 20.39.173.210
++ ip netns exec lab16 ping -c 3 -W 1 20.39.173.210
+PING 20.39.173.210 (20.39.173.210) 56(84) bytes of data.
+64 bytes from 20.39.173.210: icmp_seq=1 ttl=63 time=0.239 ms
+64 bytes from 20.39.173.210: icmp_seq=2 ttl=63 time=0.253 ms
+64 bytes from 20.39.173.210: icmp_seq=3 ttl=63 time=0.475 ms
+
+--- 20.39.173.210 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2020ms
+rtt min/avg/max/mdev = 0.239/0.322/0.475/0.108 ms
++ set +x

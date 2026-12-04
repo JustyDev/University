@@ -1,0 +1,22 @@
++ cd /opt/netlab/sandbox
++ sudo chmod 640 permissions.txt
++ stat -c '%a %U:%G %n' permissions.txt
+640 nobody:nogroup permissions.txt
++ sudo chown nobody:nogroup permissions.txt
++ stat -c '%a %U:%G %n' permissions.txt
+640 nobody:nogroup permissions.txt
++ sudo su -c 'id -u'
+0
++ sudo gksudo
+sudo: gksudo: command not found
++ printf 'id -u\nsudo !!\nexit\n'
++ tail -10
++ bash --noprofile --norc -i
+bash-5.2# id -u
+0
+bash-5.2# sudo !!
+sudo id -u
+0
+bash-5.2# exit
+exit
++ set +x
