@@ -54,7 +54,8 @@
 				<ContextMenu name="СписокТоваровУправлениеПоискомКонтекстноеМеню" id="25"/>
 				<ExtendedTooltip name="СписокТоваровУправлениеПоискомРасширеннаяПодсказка" id="26"/>
 			</SearchControlAddition>
-			<ChildItems>
+			<Events><Event name="OnChange">СписокТоваровПриИзменении</Event></Events>
+<ChildItems>
 				<InputField name="СписокТоваровТовар" id="2">
 					<DataPath>Объект.СписокТоваров.Товар</DataPath>
 					<ContextMenu name="СписокТоваровТоварКонтекстноеМеню" id="27"/>
@@ -82,6 +83,7 @@
 				</InputField>
 			</ChildItems>
 		</Table>
+		<InputField name="ИтогоДокумента" id="150"><DataPath>ИтогоКоличество</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Итого</v8:content></v8:item></Title><ReadOnly>true</ReadOnly></InputField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">

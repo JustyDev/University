@@ -9,18 +9,29 @@
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Товар</dataPath>
 			<field>Товар</field>
+			<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Наименование товара</v8:content></v8:item></title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Склад</dataPath>
 			<field>Склад</field>
+			<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Склад</v8:content></v8:item></title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>КоличествоОстаток</dataPath>
 			<field>КоличествоОстаток</field>
+			<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Остаток</v8:content></v8:item></title>
 		</field>
+		<field xsi:type="DataSetFieldField"><dataPath>КодТовара</dataPath><field>КодТовара</field><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Код товара</v8:content></v8:item></title></field>
+		<field xsi:type="DataSetFieldField"><dataPath>Категория</dataPath><field>Категория</field><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Категория товара</v8:content></v8:item></title></field>
+		<field xsi:type="DataSetFieldField"><dataPath>Цвет</dataPath><field>Цвет</field><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Цвет товара</v8:content></v8:item></title></field>
+		<field xsi:type="DataSetFieldField"><dataPath>Страна</dataPath><field>Страна</field><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Страна-производитель</v8:content></v8:item></title></field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
 	ОстаткиТоваровОстатки.Товар КАК Товар,
+	ОстаткиТоваровОстатки.Товар.Код КАК КодТовара,
+	ОстаткиТоваровОстатки.Товар.Родитель КАК Категория,
+	ОстаткиТоваровОстатки.Товар.ЦветТовара КАК Цвет,
+	ОстаткиТоваровОстатки.Товар.СтранаТовара КАК Страна,
 	ОстаткиТоваровОстатки.Склад КАК Склад,
 	ОстаткиТоваровОстатки.КоличествоОстаток КАК КоличествоОстаток
 ИЗ
@@ -39,7 +50,11 @@
 					<dcsset:field>Товар</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Склад</dcsset:field>
+					<dcsset:field>КодТовара</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Категория</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Цвет</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Страна</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Склад</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>КоличествоОстаток</dcsset:field>
@@ -48,22 +63,25 @@
 			<dcsset:filter>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="xs:string">Склад</dcsset:left>
+					<dcsset:left xsi:type="dcscor:Field">Склад</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:viewMode>QuickAccess</dcsset:viewMode>
 					<dcsset:userSettingID>45fa0214-416e-47ff-b6db-fbeccf1889ca</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="xs:string">Склад</dcsset:userSettingPresentation>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="xs:string">Товар.ЦветТовара</dcsset:left>
+					<dcsset:left xsi:type="dcscor:Field">Товар.ЦветТовара</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:viewMode>QuickAccess</dcsset:viewMode>
 					<dcsset:userSettingID>9ac14f04-b162-4dd8-9f34-9f42d586259f</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="xs:string">Цвет товара</dcsset:userSettingPresentation>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="xs:string">Товар.СтранаТовара</dcsset:left>
+					<dcsset:left xsi:type="dcscor:Field">Товар.СтранаТовара</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:viewMode>QuickAccess</dcsset:viewMode>
 					<dcsset:userSettingID>d8082f5f-77a2-40a6-b038-2d222f2be5b4</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="xs:string">Страна товара</dcsset:userSettingPresentation>
 				</dcsset:item>

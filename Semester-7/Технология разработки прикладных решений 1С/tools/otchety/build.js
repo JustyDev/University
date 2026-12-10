@@ -16,8 +16,8 @@ const DISCIPLINE = 'Технология разработки прикладны
 function pngSize(buf) {
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
-const STUDENT = 'Сидоров Д.С., группа ИТС-123';
-const TEACHER = 'ст. пр. Козлов А.М.';
+const STUDENT = process.env.REPORT_STUDENT || '____________________';
+const TEACHER = process.env.REPORT_TEACHER || '____________________';
 const YEAR = '2026';
 
 function c(text, opts = {}) {
@@ -125,7 +125,7 @@ function buildLab(lab) {
   kids.push(para(lab.vyvod));
 
   const doc = new Document({
-    creator: 'Сидоров Д.С.',
+    creator: '',
     title: `Отчет по лабораторной работе № ${lab.n}`,
     numbering: { config: [] },
     styles: {

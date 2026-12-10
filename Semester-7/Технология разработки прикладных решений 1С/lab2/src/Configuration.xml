@@ -240,6 +240,7 @@
 			<Document>РасходТоваров</Document>
 			<Report>ОстаткиТоваров</Report>
 			<AccumulationRegister>ОстаткиТоваров</AccumulationRegister>
+		<DocumentJournal>ОбщийЖурналДокументов</DocumentJournal>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

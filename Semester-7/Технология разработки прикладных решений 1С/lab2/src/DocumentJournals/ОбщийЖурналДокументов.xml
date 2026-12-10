@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.16">
+	<DocumentJournal uuid="3a812cbb-68a6-4f9c-83a0-4f0d1affab26"><InternalInfo>
+		<xr:GeneratedType name="DocumentJournalSelection.ОбщийЖурналДокументов" category="Selection">
+			<xr:TypeId>23c29685-bf01-436f-86fe-3f1a692ef6d0</xr:TypeId>
+			<xr:ValueId>6bc8bb9f-8991-47c6-bed9-749308baa022</xr:ValueId>
+		</xr:GeneratedType>
+		<xr:GeneratedType name="DocumentJournalList.ОбщийЖурналДокументов" category="List">
+			<xr:TypeId>6b02eb1e-fa6c-4a13-bb64-2820e8d212c2</xr:TypeId>
+			<xr:ValueId>96aa426f-f961-47b4-ad1c-6b56369ebc53</xr:ValueId>
+		</xr:GeneratedType>
+		<xr:GeneratedType name="DocumentJournalManager.ОбщийЖурналДокументов" category="Manager">
+			<xr:TypeId>17918a30-a8e9-45ad-8595-9d3de8f55b3d</xr:TypeId>
+			<xr:ValueId>a681a5f5-cd45-4794-88f0-21e5002c6847</xr:ValueId>
+		</xr:GeneratedType>
+</InternalInfo><Properties><Name>ОбщийЖурналДокументов</Name>			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общий журнал документов</v8:content>
+				</v8:item>
+			</Synonym>
+<UseStandardCommands>true</UseStandardCommands><DefaultForm>DocumentJournal.ОбщийЖурналДокументов.Form.ФормаСписка</DefaultForm>
+<RegisteredDocuments><xr:Item xsi:type="xr:MDObjectRef">Document.ПриходТоваров</xr:Item><xr:Item xsi:type="xr:MDObjectRef">Document.РасходТоваров</xr:Item></RegisteredDocuments>
+</Properties><ChildObjects><Form>ФормаСписка</Form></ChildObjects></DocumentJournal></MetaDataObject>

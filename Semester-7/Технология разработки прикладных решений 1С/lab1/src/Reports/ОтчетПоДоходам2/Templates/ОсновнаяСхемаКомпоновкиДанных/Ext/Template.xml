@@ -36,12 +36,14 @@
 ИЗ
 	Документ.ПосещениеЭкскурсии КАК ПосещениеЭкскурсии
 ГДЕ
-	ПосещениеЭкскурсии.Проведен</query>
+	ПосещениеЭкскурсии.Проведен И ПосещениеЭкскурсии.Дата МЕЖДУ &amp;Начало И КОНЕЦПЕРИОДА(&amp;Окончание, ДЕНЬ)</query>
 	</dataSet>
 	<totalField>
 		<dataPath>Сумма</dataPath>
 		<expression>Сумма(Сумма)</expression>
 	</totalField>
+	<parameter><name>Начало</name><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Начало</v8:content></v8:item></title><valueType><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></valueType><value xsi:type="xs:dateTime">2026-01-01T00:00:00</value><useRestriction>false</useRestriction><availableAsField>false</availableAsField></parameter>
+<parameter><name>Окончание</name><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Окончание</v8:content></v8:item></title><valueType><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></valueType><value xsi:type="xs:dateTime">2026-12-31T00:00:00</value><useRestriction>false</useRestriction><availableAsField>false</availableAsField></parameter>
 	<settingsVariant>
 		<dcsset:name>Основной</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
@@ -72,6 +74,7 @@
 					<dcsset:userSettingPresentation xsi:type="xs:string">Регион</dcsset:userSettingPresentation>
 				</dcsset:item>
 			</dcsset:filter>
+			<dcsset:dataParameters><dcscor:item xsi:type="dcsset:SettingsParameterValue"><dcscor:use>true</dcscor:use><dcscor:parameter>Начало</dcscor:parameter><dcscor:value xsi:type="xs:dateTime">2026-01-01T00:00:00</dcscor:value><dcsset:viewMode>QuickAccess</dcsset:viewMode><dcsset:userSettingID>1cfeeaeb-b0db-59e4-831b-e9605cb88ec0</dcsset:userSettingID></dcscor:item><dcscor:item xsi:type="dcsset:SettingsParameterValue"><dcscor:use>true</dcscor:use><dcscor:parameter>Окончание</dcscor:parameter><dcscor:value xsi:type="xs:dateTime">2026-12-31T00:00:00</dcscor:value><dcsset:viewMode>QuickAccess</dcsset:viewMode><dcsset:userSettingID>8999e5e8-24b4-5241-811b-bc24deabd0b0</dcsset:userSettingID></dcscor:item></dcsset:dataParameters>
 			<dcsset:order>
 				<dcsset:item xsi:type="dcsset:OrderItemField">
 					<dcsset:field>Сумма</dcsset:field>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.16">
+	<ChildItems>
+		<Table name="Список" id="13">
+			<DataPath>Список</DataPath>
+			<ChildItems>
+		<InputField name="СписокДата" id="9">
+			<DataPath>Список.Дата</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата</v8:content>
+				</v8:item>
+			</Title>
+		</InputField>
+		<InputField name="СписокНомер" id="10">
+			<DataPath>Список.Номер</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер</v8:content>
+				</v8:item>
+			</Title>
+		</InputField>
+		<InputField name="СписокСсылка" id="11">
+			<DataPath>Список.Ссылка</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документ</v8:content>
+				</v8:item>
+			</Title>
+		</InputField>
+		<InputField name="СписокИтого" id="12">
+			<DataPath>Список.Итого</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Итого</v8:content>
+				</v8:item>
+			</Title>
+		</InputField>
+			</ChildItems>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="-13"/>
+		</Table>
+	</ChildItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList"><ManualQuery>true</ManualQuery><DynamicDataRead>false</DynamicDataRead><QueryText>ВЫБРАТЬ Журнал.Ссылка КАК Ссылка, Журнал.Дата КАК Дата, Журнал.Номер КАК Номер, ЕСТЬNULL(Приход.Итого, ЕСТЬNULL(Расход.Итого, 0)) КАК Итого ИЗ ЖурналДокументов.ОбщийЖурналДокументов КАК Журнал ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ Строки.Ссылка КАК Документ, СУММА(Строки.Количество) КАК Итого ИЗ Документ.ПриходТоваров.СписокТоваров КАК Строки СГРУППИРОВАТЬ ПО Строки.Ссылка) КАК Приход ПО Приход.Документ = Журнал.Ссылка ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ Строки.Ссылка КАК Документ, СУММА(Строки.Количество) КАК Итого ИЗ Документ.РасходТоваров.СписокТоваров КАК Строки СГРУППИРОВАТЬ ПО Строки.Ссылка) КАК Расход ПО Расход.Документ = Журнал.Ссылка</QueryText><MainTable>DocumentJournal.ОбщийЖурналДокументов</MainTable><ListSettings/></Settings>
+		</Attribute>
+	</Attributes>
+</Form>
