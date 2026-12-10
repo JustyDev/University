@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Учебный API заявок
+  version: 0.1.0
+servers:
+  - url: http://localhost:18081
+security:
+  - sessionCookie: []
+paths:
+  /api/requests:
+    get:
+      summary: Список доступных заявок
+      responses:
+        '200':
+          description: Свои заявки; администратору доступны все учебные объекты
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Request'}}
+        '401': {description: Нет действующей сессии}
+    post:
+      summary: Создать заявку
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema: {type: string}
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, minLength: 8, maxLength: 100}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: {type: string, minLength: 3, maxLength: 200}
+      responses:
+        '201':
+          description: Создана новая заявка
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Request'}
+        '200': {description: Повтор с тем же ключом и содержимым}
+        '400': {description: Ошибка входных данных}
+        '401': {description: Нет сессии}
+        '403': {description: Нет CSRF или недопустимый Origin}
+        '409': {description: Ключ уже использован с другим содержимым}
+components:
+  securitySchemes:
+    sessionCookie: {type: apiKey, in: cookie, name: sid}
+  schemas:
+    Request:
+      type: object
+      required: [id, title, status]
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        status: {type: string, enum: [new]}

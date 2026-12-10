@@ -1,0 +1,150 @@
+{
+  "executed_at": "2026-12-08T10:11:47.624Z",
+  "results": [
+    {
+      "name": "unauthenticated /api/me",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "forged callback",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "name": "learner authenticated /api/me",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "other authenticated /api/me",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "admin authenticated /api/me",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "create own request",
+      "status": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "name": "idempotent repeat",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "idempotency conflicting payload",
+      "status": 409,
+      "expected": 409,
+      "passed": true
+    },
+    {
+      "name": "owner injection",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "name": "missing CSRF",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "foreign origin",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "BOLA other user",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "foreign request excluded from list",
+      "passed": true
+    },
+    {
+      "name": "user denied admin",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "admin allowed",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "PATCH own",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "GET own",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "DELETE own",
+      "status": 204,
+      "expected": 204,
+      "passed": true
+    },
+    {
+      "name": "deleted request absent",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "session cookie flags",
+      "passed": true,
+      "httpOnly": true,
+      "sameSite": "Lax",
+      "secure": false,
+      "reason": "HTTP localhost; Secure required on HTTPS"
+    },
+    {
+      "name": "logout",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "after logout /api/me",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "old cookie replay after logout",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    }
+  ],
+  "profile": {
+    "name": "learner Demo",
+    "email": "learner@example.invalid",
+    "roles": [
+      "portal-user"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "sha256:47cbefb99c78abd618072beccd2e2a786bb24edd8f2249d6c281983a8e391008",
+    "Size": 61189651,
+    "RepoTags": [
+      "minor-portal:0.1.0"
+    ],
+    "RepoDigests": [
+      "minor-portal@sha256:47cbefb99c78abd618072beccd2e2a786bb24edd8f2249d6c281983a8e391008"
+    ]
+  },
+  {
+    "Id": "sha256:b58746eedf7676b8d0ad06c855d6380f1895f8076ede1ff198c09bb966482904",
+    "Size": 61189522,
+    "RepoTags": [
+      "minor-portal:0.2.0"
+    ],
+    "RepoDigests": [
+      "minor-portal@sha256:b58746eedf7676b8d0ad06c855d6380f1895f8076ede1ff198c09bb966482904"
+    ]
+  }
+]

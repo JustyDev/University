@@ -1,0 +1,12 @@
+{
+  "claims": {
+    "iss": "https://idp.example.invalid/realm",
+    "sub": "synthetic-learner",
+    "aud": "minor-portal",
+    "iat": 1796723695,
+    "exp": 1796723995,
+    "nonce": "synthetic-lab-transaction"
+  },
+  "signature_valid": true,
+  "note": "Key and signed token intentionally not persisted."
+}

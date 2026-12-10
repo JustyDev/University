@@ -1,0 +1,41 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const out=path.resolve('../evidence');fs.mkdirSync(out,{recursive:true});
+if(!process.env.LAB_RUNTIME_DIR)throw Error('Set LAB_RUNTIME_DIR to the temporary directory created by init_runtime.py');
+const credentials=JSON.parse(fs.readFileSync(path.join(process.env.LAB_RUNTIME_DIR,'credentials.json')));
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||chromium.executablePath()});
+const results=[];
+const check=(name,status,expected)=>{assert.equal(status,expected,name);results.push({name,status,expected,passed:true});};
+const base='http://localhost:18081';
+async function login(username,shots=false){const context=await browser.newContext({viewport:{width:1280,height:950}});const page=await context.newPage();await page.goto(base);if(shots)await page.screenshot({path:out+'/01-before-login.png',fullPage:true});await page.getByText('Войти через Keycloak').click();await page.locator('#username').waitFor();if(shots)await page.screenshot({path:out+'/02-keycloak.png',fullPage:true});await page.locator('#username').fill(username);await page.locator('#password').fill(credentials[username]);await page.locator('#kc-login').click();await page.waitForURL(base+'/');await page.locator('#profile').waitFor();if(shots)await page.screenshot({path:out+'/03-profile.png',fullPage:true});const me=await context.request.get(base+'/api/me');check(username+' authenticated /api/me',me.status(),200);return {context,page,user:await me.json()};}
+try{
+ const anon=await browser.newContext();check('unauthenticated /api/me',(await anon.request.get(base+'/api/me')).status(),401);check('forged callback',(await anon.request.get(base+'/auth/callback?state=fake&code=fake')).status(),400);await anon.close();
+ const a=await login('learner',true),b=await login('other'),admin=await login('admin');
+ const headers={'X-CSRF-Token':a.user.csrf,'Idempotency-Key':'lab-idempotency-'+Date.now()};
+ const created=await a.context.request.post(base+'/api/requests',{headers,data:{title:'Не работает учебный принтер'}});check('create own request',created.status(),201);const ticket=await created.json();
+ check('idempotent repeat',(await a.context.request.post(base+'/api/requests',{headers,data:{title:'Не работает учебный принтер'}})).status(),200);
+ check('idempotency conflicting payload',(await a.context.request.post(base+'/api/requests',{headers,data:{title:'Другое содержимое'}})).status(),409);
+ check('owner injection',(await a.context.request.post(base+'/api/requests',{headers:{...headers,'Idempotency-Key':'injection-'+Date.now()},data:{title:'Подмена владельца',owner:'attacker'}})).status(),400);
+ check('missing CSRF',(await a.context.request.post(base+'/api/requests',{data:{title:'Без CSRF'}})).status(),403);
+ check('foreign origin',(await a.context.request.post(base+'/api/requests',{headers:{...headers,Origin:'https://other.invalid'},data:{title:'Чужой источник'}})).status(),403);
+ check('BOLA other user',(await b.context.request.get(base+'/api/requests/'+ticket.id)).status(),404);
+ const list=await(await b.context.request.get(base+'/api/requests')).json();assert(!list.some(t=>t.id===ticket.id));results.push({name:'foreign request excluded from list',passed:true});
+ check('user denied admin',(await a.context.request.get(base+'/api/admin')).status(),403);
+ check('admin allowed',(await admin.context.request.get(base+'/api/admin')).status(),200);
+ check('PATCH own',(await a.context.request.patch(base+'/api/requests/'+ticket.id,{headers:{'X-CSRF-Token':a.user.csrf},data:{title:'Принтер: уточнение заявки'}})).status(),200);
+ check('GET own',(await a.context.request.get(base+'/api/requests/'+ticket.id)).status(),200);
+ await a.page.reload();await a.page.screenshot({path:out+'/04-ticket.png',fullPage:true});
+ check('DELETE own',(await a.context.request.delete(base+'/api/requests/'+ticket.id,{headers:{'X-CSRF-Token':a.user.csrf}})).status(),204);
+ check('deleted request absent',(await a.context.request.get(base+'/api/requests/'+ticket.id)).status(),404);
+ const oldCookie=(await a.context.cookies()).find(c=>c.name==='sid');assert(oldCookie.httpOnly&&oldCookie.sameSite==='Lax');
+ results.push({name:'session cookie flags',passed:true,httpOnly:oldCookie.httpOnly,sameSite:oldCookie.sameSite,secure:oldCookie.secure,reason:'HTTP localhost; Secure required on HTTPS'});
+ check('logout',(await a.context.request.post(base+'/auth/logout',{headers:{'X-CSRF-Token':a.user.csrf}})).status(),200);
+ check('after logout /api/me',(await a.context.request.get(base+'/api/me')).status(),401);
+ check('old cookie replay after logout',(await a.context.request.get(base+'/api/me',{headers:{Cookie:'sid='+oldCookie.value}})).status(),401);
+ fs.writeFileSync(out+'/auth-api-results.json',JSON.stringify({executed_at:new Date().toISOString(),results,profile:{name:a.user.name,email:a.user.email,roles:a.user.roles}},null,2));
+ console.log(JSON.stringify({checks:results.length,passed:results.every(x=>x.passed)}));
+}finally{await browser.close();}

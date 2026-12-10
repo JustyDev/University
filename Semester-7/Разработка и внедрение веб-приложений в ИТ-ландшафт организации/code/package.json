@@ -1,0 +1,1 @@
+{"name":"minor-self-service-labs","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test tests/*.test.mjs"}}

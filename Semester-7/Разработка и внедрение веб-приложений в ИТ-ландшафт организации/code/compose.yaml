@@ -1,0 +1,41 @@
+name: minor-v18-labs
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.7
+    command: [start-dev, --import-realm, --hostname=http://localhost:18080]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:?run init_runtime.py}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?run init_runtime.py}
+    ports: ['127.0.0.1:18080:8080']
+    volumes: ['${LAB_RUNTIME_DIR:?run init_runtime.py}/realm.json:/opt/keycloak/data/import/realm.json:ro']
+  app:
+    build: .
+    image: minor-portal:0.1.0
+    environment:
+      APP_VERSION: 0.1.0
+      APP_ORIGIN: http://localhost:18081
+      OIDC_ISSUER: http://localhost:18080/realms/minor
+      OIDC_INTERNAL: http://keycloak:8080/realms/minor
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?run init_runtime.py}
+    ports: ['127.0.0.1:18081:8080']
+    volumes: [tickets:/data]
+  prometheus:
+    image: prom/prometheus:v2.54.0
+    command: ['--config.file=/etc/prometheus/prometheus.yml']
+    ports: ['127.0.0.1:19090:9090']
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+  grafana:
+    image: grafana/grafana:11.1.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: 'true'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+    ports: ['127.0.0.1:13000:3000']
+    volumes:
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+volumes:
+  tickets:

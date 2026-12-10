@@ -1,0 +1,8 @@
+NAME                          READY   STATUS        RESTARTS   AGE    IP           NODE                      NOMINATED NODE   READINESS GATES
+pod/portal-55bbdc796b-pqnd2   1/1     Terminating   0          102s   10.244.0.6   minor-lab-control-plane   <none>           <none>
+pod/portal-5d475dd7c5-pq2dk   1/1     Terminating   0          22s    10.244.0.8   minor-lab-control-plane   <none>           <none>
+pod/portal-69d9b8d569-dpdrv   1/1     Terminating   0          34s    10.244.0.7   minor-lab-control-plane   <none>           <none>
+pod/portal-69d9b8d569-tfqr4   1/1     Running       0          11s    10.244.0.9   minor-lab-control-plane   <none>           <none>
+
+NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+service/portal   ClusterIP   10.96.44.13   <none>        80/TCP    2m30s   app=portal

@@ -1,0 +1,114 @@
+{
+  "executed_at": "2026-12-08T10:00:03.131Z",
+  "targets": {
+    "status": "success",
+    "data": {
+      "activeTargets": [
+        {
+          "discoveredLabels": {
+            "__address__": "app:8080",
+            "__metrics_path__": "/metrics",
+            "__scheme__": "http",
+            "__scrape_interval__": "5s",
+            "__scrape_timeout__": "5s",
+            "job": "portal"
+          },
+          "labels": {
+            "instance": "app:8080",
+            "job": "portal"
+          },
+          "scrapePool": "portal",
+          "scrapeUrl": "http://app:8080/metrics",
+          "globalUrl": "http://app:8080/metrics",
+          "lastError": "",
+          "lastScrape": "2026-12-08T09:59:58.242251194Z",
+          "lastScrapeDuration": 0.001558035,
+          "health": "up",
+          "scrapeInterval": "5s",
+          "scrapeTimeout": "5s"
+        }
+      ],
+      "droppedTargets": [],
+      "droppedTargetCounts": {
+        "portal": 0
+      }
+    }
+  },
+  "alerts": {
+    "status": "success",
+    "data": {
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "PortalHighErrorRate",
+            "severity": "warning"
+          },
+          "annotations": {
+            "action": "Сравнить версии; остановить выкат; вернуть известный образ; проверить trace_id.",
+            "summary": "Доля 5xx выше 2% (ускоренный учебный порог)"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-08T09:58:59.760067663Z",
+          "value": "4.7413793103448276e-01"
+        }
+      ]
+    }
+  },
+  "queries": {
+    "sum(rate(http_requests_total[1m]))": [
+      {
+        "metric": {},
+        "value": [
+          1796724003.192,
+          "2.0908710750713624"
+        ]
+      }
+    ],
+    "histogram_quantile(0.95,sum by(le)(rate(http_request_duration_seconds_bucket[1m])))": [
+      {
+        "metric": {},
+        "value": [
+          1796724003.193,
+          "0.00475"
+        ]
+      }
+    ],
+    "sum(rate(http_requests_total{code=~\"5..\"}[1m])) / sum(rate(http_requests_total[1m]))": [
+      {
+        "metric": {},
+        "value": [
+          1796724003.199,
+          "0.47826086956521735"
+        ]
+      }
+    ],
+    "dependency_up": [
+      {
+        "metric": {
+          "__name__": "dependency_up",
+          "dependency": "keycloak",
+          "instance": "app:8080",
+          "job": "portal"
+        },
+        "value": [
+          1796724003.201,
+          "1"
+        ]
+      }
+    ],
+    "app_info": [
+      {
+        "metric": {
+          "__name__": "app_info",
+          "instance": "app:8080",
+          "job": "portal",
+          "version": "0.1.0"
+        },
+        "value": [
+          1796724003.203,
+          "1"
+        ]
+      }
+    ]
+  }
+}

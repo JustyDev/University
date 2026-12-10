@@ -1,0 +1,20 @@
+groups:
+  - name: portal
+    rules:
+      - alert: PortalHighErrorRate
+        expr: sum(rate(http_requests_total{code=~"5.."}[1m])) / clamp_min(sum(rate(http_requests_total[1m])), 0.001) > 0.02
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Доля 5xx выше 2% (ускоренный учебный порог)'
+          action: 'Сравнить версии; остановить выкат; вернуть известный образ; проверить trace_id.'
+      - alert: IdentityProviderDown
+        expr: dependency_up{dependency="keycloak"} == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: 'IdP недоступен', action: 'Проверить контейнер Keycloak и сеть; не отключать проверку подписи.'}
+      - alert: PortalUnavailable
+        expr: up{job="portal"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations: {summary: 'Нет метрик портала', action: 'Проверить процесс, Service и readiness; откатить неуспешный релиз.'}

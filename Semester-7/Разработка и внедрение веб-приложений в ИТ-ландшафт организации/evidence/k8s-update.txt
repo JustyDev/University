@@ -1,0 +1,6 @@
+namespace/minor-lab unchanged
+deployment.apps/portal configured
+service/portal unchanged
+Waiting for deployment "portal" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "portal" rollout to finish: 1 old replicas are pending termination...
+deployment "portal" successfully rolled out

@@ -1,0 +1,16 @@
+name: lab-checks
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Unit checks
+        working-directory: Semester-7/Разработка и внедрение веб-приложений в ИТ-ландшафт организации/code
+        run: npm test
+      - name: Image build
+        working-directory: Semester-7/Разработка и внедрение веб-приложений в ИТ-ландшафт организации/code
+        run: docker build -t minor-portal:ci .

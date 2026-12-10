@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: valid signed OIDC token
+ok 1 - valid signed OIDC token
+  ---
+  duration_ms: 2.024125
+  ...
+# Subtest: reject issuer
+ok 2 - reject issuer
+  ---
+  duration_ms: 0.704791
+  ...
+# Subtest: reject audience
+ok 3 - reject audience
+  ---
+  duration_ms: 0.565625
+  ...
+# Subtest: reject expiry
+ok 4 - reject expiry
+  ---
+  duration_ms: 0.554083
+  ...
+# Subtest: reject nonce
+ok 5 - reject nonce
+  ---
+  duration_ms: 0.566208
+  ...
+# Subtest: reject subject
+ok 6 - reject subject
+  ---
+  duration_ms: 0.56125
+  ...
+# Subtest: reject nbf
+ok 7 - reject nbf
+  ---
+  duration_ms: 0.579375
+  ...
+# Subtest: reject multi audience azp
+ok 8 - reject multi audience azp
+  ---
+  duration_ms: 0.598917
+  ...
+# Subtest: reject modified signature
+ok 9 - reject modified signature
+  ---
+  duration_ms: 0.705
+  ...
+# Subtest: reject unsigned algorithm
+ok 10 - reject unsigned algorithm
+  ---
+  duration_ms: 0.584125
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 270.456583
