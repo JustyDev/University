@@ -1,4 +1,4 @@
-79b7d9ccacd712d1acc9f82d548c6b51ebf283d537f1cfb1684867a3718972ab  README.md
+3c23f87d984b8537c65615000365e0b1aa816c5d4636d28c2ea9d8d2bc8908fe  README.md
 6ae610ce10a8cecc821c0656e40893d1933ebadbe4c4fa830b643bbe92ba1fa1  code/.dockerignore
 31ed8f7d24285c0ec73c095faef5230af4649003327ef6fb43dc8889fdc1aa5a  code/.gitignore
 2b192972e257a2e8569896b98d1bd1b17535081fffcc2822511d07de96192ffc  code/Dockerfile
@@ -42,36 +42,36 @@ de0d21fd06de907db7b06f4608daa91af803bec3faf35602f851199148076d62  evidence/k8s-u
 1e1131237d88886098002c524755e2ea3bff392c6c058022363eaf84683b4426  evidence/oidc-flow.png
 7ecf63d83789b7747230c319e873a2c712a6fc359b413f03af14b09d8bede462  evidence/promtool.txt
 7d6a68322ba56cd10a30ca24b075a3a9359639c01085baa18e1ee251d444fa3c  evidence/security-unit-tests.txt
-e934ae542e5618106c63d41511cf02a94d493e010e525cbe6ea8b9a662cb4e08  Готовые работы/Курсовая — вариант 18.docx
-5ac2195c3b71d6fb07a2f0fe71036d7e4bf1b5f1932033000b721f4bfd5e1d09  Готовые работы/Курсовая — вариант 18.pdf
-572d2b81ae4e5e0184da519a9fb439ed272a873f3ea0294f99f0389fd87eae29  Готовые работы/ЛР 3.4 — OAuth и OIDC.docx
-a807cc10baf5f67a15577240d070c15e853fcdba753126a2f80c6e8f283e98df  Готовые работы/ЛР 3.4 — OAuth и OIDC.md
-6a403775984d5d35fc538d2b7f9edcf247cae7dd0ec41d307ef223347f6b0c79  Готовые работы/ЛР 3.4 — OAuth и OIDC.pdf
-6e07bd0678887280df196c818582a4a2f13fba15afa51d9dcaa0f64aa894784b  Готовые работы/ЛР 4.5 — Docker и Kubernetes.docx
-12158636aedcdaf6a5cfa64922cae0fbf3d395dd346b4f2f14cbf7ef1a765f84  Готовые работы/ЛР 4.5 — Docker и Kubernetes.md
-ab43d86d36d8cd8e99476e2babc81fa8062d734c918ba3f6357dab28b9bc6e74  Готовые работы/ЛР 4.5 — Docker и Kubernetes.pdf
-220e6ce47031dffd4c5a037b618dc4e35b5aa98ed4b85b95a54ed86df448dd44  Готовые работы/ЛР 5.4 — Мониторинг.docx
-fe1dd7092d09542172648e2f1bfc4378c68c2e13612c6e8c8a48f307ad8a4dd1  Готовые работы/ЛР 5.4 — Мониторинг.md
-78cde97756a70619d3e458f63ba0043f0a352dc652316e75736d267092479b37  Готовые работы/ЛР 5.4 — Мониторинг.pdf
-60cad43c54c4fa3f806b3a7ecddf224c06bd34b48d6c0a9773e9323b75080ade  Готовые работы/Презентация — вариант 18.pptx
-0e26c571a6d1944c291aeb98422352a49a0488e5ece56db6486afb17b3ce4c40  Готовые работы/Текст защиты — вариант 18.docx
-49cd1052e4ea8bb396caf2d40b17930188f2ebcd3d8f8c1a8b4d57a2d7b4a0ca  Готовые работы/Текст защиты — вариант 18.md
-fe2dec98ccb9a4a1d1e54d5d3386986f2bab1879759da9098fed51529a52bef0  Готовые работы/Текст защиты — вариант 18.pdf
-a53f14d0a94fca0aa7d05d8fc38e5c5767a6ea6105d48bc083568b18983b1464  Готовые работы/Тема 1 — ИТ-ландшафт.docx
-78f85f493553603e0307b91161d424318752f806b7cbf914f192836db8cf620f  Готовые работы/Тема 1 — ИТ-ландшафт.md
-a273c4875d5986d50cfa82ffb72fff5d8fcea2113456f15d79c1c96a24a33cbf  Готовые работы/Тема 1 — ИТ-ландшафт.pdf
-62b3c3ef622b68b283dff2b20165499a2537e968fd267198d41156368a2000fc  Готовые работы/Тема 2 — Архитектура и интеграции.docx
-dddec07ca160ef83d7397eb2d2bcd2b3b93c6f9c305e6d2446196c322cadac98  Готовые работы/Тема 2 — Архитектура и интеграции.md
-37eba0ae255283e2883973732da261b0c703d00902963ea3989e76794af74a7b  Готовые работы/Тема 2 — Архитектура и интеграции.pdf
-6949d7cb3722e7a0ead198ead44ffcf8fc64a30eb2416b6884fe774cffccd433  Готовые работы/Тема 3 — Безопасность.docx
-af55bd0c24965f1eea2e34dd82b5bbc805c088fde80c96b856c43137d450ebbf  Готовые работы/Тема 3 — Безопасность.md
-6d6c39ad1b1586cbf283fcf5ba041b22f0fcf8cb61d343d1adb8f81a800c2aba  Готовые работы/Тема 3 — Безопасность.pdf
-d39c9def98f432e7d83085e0939cee0b39276eea7e59f3f95a5f96e5e8334c16  Готовые работы/Тема 4 — Инфраструктура.docx
-b4fde1839a08911aa4d872c9ba30df057732c5c409399d702d5505bee0416c1f  Готовые работы/Тема 4 — Инфраструктура.md
-57fd7e8d39d108d9ecf8b81751c60e1b2ddfc227634530c0dc8fdf67b08b7ce2  Готовые работы/Тема 4 — Инфраструктура.pdf
-92cc4de26c49098d2e1aba995957480d958bea646f77f75ca4b468313d10044d  Готовые работы/Тема 5 — Наблюдаемость.docx
-8f8dba65990f90730e7cf2c73f226e372eca97fd889c266cc845852d5ecdd0f6  Готовые работы/Тема 5 — Наблюдаемость.md
-947bce508dfc52a54816c0123e94b53fb47a483e178cec39ee0cfc3fff065490  Готовые работы/Тема 5 — Наблюдаемость.pdf
+09e0cf148c1a916121f26ddad3cf2ce496fabc990352086267e2be6011122250  Готовые работы/Курсовая — вариант 18.docx
+c28ef8cb6383f12be3a9a24631bfa8598c5c907a700230f1e6b9ac482ad897c6  Готовые работы/Курсовая — вариант 18.pdf
+c75bd01fce750b9f8d7ed1731a94a6c593adba17e87d69046392845f6819e4d7  Готовые работы/ЛР 3.4 — OAuth и OIDC.docx
+d4a4ef93baf4701628eedb72938bcd05fe7d03ed29ed78f48b873c3c6916be78  Готовые работы/ЛР 3.4 — OAuth и OIDC.md
+7dcceaeea8fa51d8aa46cfe4e98fd39363cce116555ceccecf73c1f080e4619b  Готовые работы/ЛР 3.4 — OAuth и OIDC.pdf
+ff0884de40dd096d8b71cfb94bbd83c722915eb790087fde9e5aac325e99ffbc  Готовые работы/ЛР 4.5 — Docker и Kubernetes.docx
+9253be3e5d0e1bebddbfa45b20b822e7abae94e2d36c181b4df8edb7a5241af8  Готовые работы/ЛР 4.5 — Docker и Kubernetes.md
+b3be3f525e3f277cd50aa3aadd13e0d6e8608984857dbd093b56bc9b7e7b8d10  Готовые работы/ЛР 4.5 — Docker и Kubernetes.pdf
+4f1c28547c716237a281b2ab12daab0fa290b628098fe2b21e7a4c1da0d8b16c  Готовые работы/ЛР 5.4 — Мониторинг.docx
+10aa1efb881860cc98d02f0b2a591739e9c92e04996dde202bf7eedf83d589fb  Готовые работы/ЛР 5.4 — Мониторинг.md
+62a823554293413e2841c9bf4c3abdbd78cec2ba1b8d5544c7fb53bc278ddbd5  Готовые работы/ЛР 5.4 — Мониторинг.pdf
+2054981231f2c9aecb090a3f244ec8348087173788f13d542b411e0c69753cf6  Готовые работы/Презентация — вариант 18.pptx
+46f0068cb2d7a885fe3109f9264c19465e210812acbe77be351c379ab796a839  Готовые работы/Текст защиты — вариант 18.docx
+2b3c52874d39bca5caec65bde8c550c4e939aafd26be3e2714a55873254ab0c6  Готовые работы/Текст защиты — вариант 18.md
+56bf5f25ee2f75a957528bae9e006cb1bdafedcb1c55ef65ed2971f14e613345  Готовые работы/Текст защиты — вариант 18.pdf
+6c1a28c2b1e3443013354bba5a89944917d4f3efa8c2f4cf2fddd2a71164f137  Готовые работы/Тема 1 — ИТ-ландшафт.docx
+8ae79dec5afe42d08139a7b308448e1e3b6de63f1d23ec7dabca6b3c5a1dd159  Готовые работы/Тема 1 — ИТ-ландшафт.md
+9e283361a6404e491267dc47cc7a4e4fdebbde821085780528b8056cb33f0724  Готовые работы/Тема 1 — ИТ-ландшафт.pdf
+1d032cac25d8baa234004057970524a48aca6449bdd2c5188030d8da6bcbbceb  Готовые работы/Тема 2 — Архитектура и интеграции.docx
+0716ef04aa242370edd5fdc55e8c892f07c4b7596ce0a7661f1d519f197b8b53  Готовые работы/Тема 2 — Архитектура и интеграции.md
+8ff9d518f7fb5ff171edc615e0c0b56d7de5e95d119b759735d4a8c0bb77c44c  Готовые работы/Тема 2 — Архитектура и интеграции.pdf
+e25ea52b5bab932a2028081a99ad88aba3dd80833f57ad2808863e2ae15b4a24  Готовые работы/Тема 3 — Безопасность.docx
+7997ab52a88a5d70ea7305c0ec8d31f9499abfaa56bfea62730c331c1a28ac42  Готовые работы/Тема 3 — Безопасность.md
+4891a23f86b18d596a1c138d5dead1492dc2a4e6f8fb76169d4e2b4d1ef020a3  Готовые работы/Тема 3 — Безопасность.pdf
+13edc848258e66c39679e46b289381504278dd598ac59ad4e0edf9a47baf7f63  Готовые работы/Тема 4 — Инфраструктура.docx
+7866e4b06616fe07dfe5aa0033612f77943b3943cc8c858b881a601abad55436  Готовые работы/Тема 4 — Инфраструктура.md
+82953ac285923b7d47b4b21bb2f23cca73aa3451a0e1cb21688cb5171e5a2d48  Готовые работы/Тема 4 — Инфраструктура.pdf
+932507f94bff3a13a0293619fafb2f93a6522c2a66e1d5faaaef5e1aecd439c9  Готовые работы/Тема 5 — Наблюдаемость.docx
+f9e89c163643465cd3806e33c1465f79ec42b5fe3e6c806ae9906e43bc2f7ce7  Готовые работы/Тема 5 — Наблюдаемость.md
+a4f77790f06d87fc3419a2abc5e59f26236bef6c6461334fe9efbfa8dbceefe2  Готовые работы/Тема 5 — Наблюдаемость.pdf
 3506fd564b9ab670d805cd1c68f54d4d272c8d6dc318d36195f7e6ff221e67d3  Материалы/+Тема 2.pdf
 c56d900b5e12d724a95543cc10547874cbf533b188a3a32e595f1d3d240f0669  Материалы/+Тема1.pdf
 8a1dd1a81774cb3e3dafd5035ba166129691331bd025fd69fb7900ed6a4e7760  Материалы/Задание КР.pdf
