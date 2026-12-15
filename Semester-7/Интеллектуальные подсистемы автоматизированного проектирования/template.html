@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIFAR-100 · Классификация изображений</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d40;background:#f4f6f7;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;padding:24px;margin:auto}header{background:#102d40;color:white}header main{padding-block:34px}h1{font-size:clamp(28px,4vw,44px);line-height:1.13;letter-spacing:-.03em;margin:12px 0}header p{margin:0;color:#cadddf}small,.muted{color:#4b6170;font-size:14px}.tag{color:#81ddd0;font-size:13px;font-weight:650;letter-spacing:.09em}section{border:1px solid #dce5e8;background:white;border-radius:16px;padding:24px;margin-bottom:22px}h2{font-size:23px;margin:0 0 12px}select,button,.file{max-width:100%;font:inherit;padding:9px 13px;border:1px solid #c8d6dc;background:white;color:#19384e;border-radius:8px;cursor:pointer}select:hover,button:hover,.file:hover{border-color:#008070}button.active{background:#087567;color:white}label{display:grid;gap:4px}label span{font-size:13px;font-weight:600}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.demo{display:grid;grid-template-columns:215px 1fr;gap:32px;margin-top:22px;align-items:center}canvas{width:100%;display:block;image-rendering:pixelated;border-radius:10px}#guess{font-size:28px;line-height:1.15;font-weight:700;margin-bottom:14px}#pics{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}#pics button{padding:3px;border:2px solid transparent}#pics button.active{border-color:#07786a}#pics canvas{border-radius:4px;width:62px}.bar{height:9px;border-radius:4px;background:#e6edef;margin:4px 0 10px}.bar i{display:block;border-radius:4px;background:#08796d;height:100%}.flex{display:flex;justify-content:space-between;gap:10px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #e1eaec;padding:10px 8px}td:first-child,th:first-child{text-align:left}th{font-weight:550;color:#486075}tr.best{background:#e5f6ef}td button{font-size:14px;padding:4px 10px}p{margin:8px 0}svg{width:100%;display:block}details{margin-top:16px}summary{cursor:pointer;font-weight:600}b{color:#096d65}.file{position:relative;display:inline-block}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file:focus-within{outline:2px solid teal}#truth{margin-top:8px}#hint{margin-top:12px}@media(max-width:680px){main{padding:12px}section{padding:14px}.demo{grid-template-columns:1fr;gap:12px}.demo canvas{max-width:180px}#pics canvas{width:46px}.controls label{max-width:100%}}
+</style>
+<header><main><div class="tag">CIFAR-100 &nbsp; / &nbsp; ВАРИАНТ 14</div><h1>Распознавание 24 классов</h1><p>19 суперклассов и 5 отдельных категорий беспозвоночных</p></main></header>
+<main><section><h2>Проверка модели</h2>
+<div class="controls"><label><span>Нейросеть</span><select id="model"></select></label>
+<label><span>Примеры из теста</span><select id="cls"></select></label>
+<label class="file">Выбрать своё фото<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div id="pics"></div><div class="demo"><div><canvas id="photo" width="32" height="32"></canvas><div id="truth"></div></div>
+<div><small>Предсказание сети</small><div id="guess" aria-live="polite"></div><div id="bars"></div></div></div>
+<p class="muted" id="hint"></p><details><summary>Как работает распознавание</summary><p>Веса встроены в файл. Браузер вычисляет ответ сети локально. Для каждого класса показаны первые восемь изображений из тестовой выборки в исходном порядке. Ваше фото сжимается до 32 × 32 пикселей. Сеть всегда выбирает один из 24 классов, даже если на фото другой объект. Проценты показывают выход softmax, который может быть завышен.</p></details></section>
+<section><h2>Сравнение на 10 000 тестовых изображений</h2><p id="winner"></p><div class="scroll"><table><thead><tr><th>Модель</th><th>Эпоха</th><th>F1 валидации</th><th>F1 теста</th><th>Accuracy</th><th>F1 пяти</th><th>Обучение, с</th><th>МиБ</th></tr></thead><tbody id="grid"></tbody></table></div>
+<p class="muted">Указан номер лучшей эпохи из общего числа. F1 — среднее по 24 классам. «F1 пяти» — среднее по пяти редким классам. Память — пиковый объём активных массивов MLX, включая данные. Нажмите имя модели для разбора.</p></section>
+<section><h2 id="charttitle"></h2><p id="config"></p><svg id="chart" viewBox="0 0 760 240" role="img" aria-label="Динамика macro-F1 по эпохам на валидации"></svg><p class="muted">По горизонтали — эпоха обучения. По вертикали — macro-F1 на валидации. Кружком отмечена сохранённая эпоха.</p>
+<h2 style="margin-top:26px">Какие классы путает сеть</h2><div class="scroll"><table><thead><tr><th>Класс</th><th>Верно / всего</th><th>Precision</th><th>Recall</th><th>F1</th><th>Чаще всего вместо него</th></tr></thead><tbody id="perclass"></tbody></table></div></section>
+<p class="muted">Сидоров Дмитрий Сергеевич, ИТС-123. Распределение выборки — 45 000 для обучения, 5 000 для валидации, 10 000 для теста.</p></main>
+<script>
+/*INFERENCE*/
+const D=/*DATA*/;
+const el=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1)+'%',fmt=x=>x.toFixed(3);
+let current,params,pixels,truth,example;
+const model=el('model'),cls=el('cls');
+D.models.forEach(r=>model.add(new Option(r.name,r.name)));model.value=D.best;
+D.labels.forEach((s,i)=>cls.add(new Option(s,i)));cls.value=19;
+function draw(canvas,rgb){
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(32,32);
+ for(let i=0;i<1024;i++){im.data.set(rgb.subarray(i*3,i*3+3),4*i);im.data[4*i+3]=255}
+ ctx.putImageData(im,0,0);
+}
+function decode(s){return Uint8Array.from(atob(s.pixels),c=>c.charCodeAt(0))}
+function classify(){
+ if(!pixels)return;
+ const t=performance.now(),probs=infer(pixels,params,D.stats,current.config[0]);
+ const top=probs.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+ draw(el('photo'),pixels);
+ el('truth').textContent=truth===null?'Своё фото':'Эталон: '+D.labels[truth];
+ el('guess').textContent=D.labels[top[0][1]];
+ el('bars').innerHTML=top.map(([v,i])=>'<div class="flex"><span>'+D.labels[i]+'</span><strong>'+pct(v)+'</strong></div><div class="bar"><i style="width:'+pct(v)+'"></i></div>').join('');
+ el('hint').textContent=(truth===null?'Локальная обработка':('Тест № '+example+' · '+(top[0][1]===truth?'верный ответ':'ошибка')))+' · '+Math.round(performance.now()-t)+' мс в браузере · RGB 32 × 32';
+}
+function gallery(){
+ el('pics').replaceChildren();
+ for(const s of D.samples.filter(s=>s.y==cls.value)){
+  const btn=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=32;
+  draw(c,decode(s));btn.append(c);btn.title='Тест № '+s.id;btn.setAttribute('aria-label',btn.title);
+  btn.onclick=()=>{el('pics').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));pixels=decode(s);truth=s.y;example=s.id;classify()};
+  el('pics').append(btn);
+ }
+ el('pics').firstChild.click();
+}
+function select(name){
+ model.value=name;current=D.models.find(r=>r.name===name);params=unpack(D.weights[name]);classify();
+ const r=current,h=r.history,c=r.config;
+ el('charttitle').textContent='Обучение '+name;
+ el('config').textContent=(c[0]==='mlp'?'Полносвязная сеть':(c[0]==='conv'?'Три свёртки':'Шесть свёрток'))+' · '+r.params.toLocaleString('ru')+' параметров · '+c[2].toUpperCase()+' · шаг '+c[3]+(c[6]?' с косинусным снижением':' постоянный')+(c[4]?' · взвешенная потеря':' · обычная потеря')+(c[7]?' · аугментация':'');
+ if(name==='Focal')el('config').textContent='Первый этап — CNN_W. Затем из лучшей эпохи CNN_W обучен только выходной слой с focal loss и шагом 0,0004. Время включает оба этапа.'; const X=i=>54+i*680/(h.length-1), Y=v=>207-v*186;
+ let s='';
+ for(let i=0;i<=5;i++){const y=Y(i/5);s+='<path stroke="#d6e1e4" d="M54 '+y+'h680"/><text x="15" y="'+(y+5)+'">'+(i/5).toFixed(1)+'</text>'}
+ s+='<polyline stroke="#04776c" stroke-width="3" fill="none" points="'+h.map((v,i)=>X(i)+','+Y(v.val_f1)).join(' ')+'"/>';
+ h.forEach((v,i)=>{s+='<text x="'+X(i)+'" y="231" text-anchor="middle">'+v.epoch+'</text><circle cx="'+X(i)+'" cy="'+Y(v.val_f1)+'" r="'+(v.epoch===r.epoch?7:3)+'" fill="#087567"><title>'+fmt(v.val_f1)+'</title></circle>'});
+ el('chart').innerHTML=s;
+ const m=r.test.confusion;
+ el('perclass').innerHTML=D.labels.map((label,i)=>{
+   const tp=m[i][i],n=m[i].reduce((a,b)=>a+b),pred=m.reduce((a,b)=>a+b[i],0),other=m[i].map((v,j)=>[v,j]).filter(a=>a[1]!==i).sort((a,b)=>b[0]-a[0])[0];
+   return '<tr class="'+(i>=19?'best':'')+'"><td>'+label+'</td><td>'+tp+' / '+n+'</td><td>'+pct(tp/(pred||1))+'</td><td>'+pct(tp/n)+'</td><td>'+fmt(2*tp/(n+pred))+'</td><td>'+D.labels[other[1]]+' ('+other[0]+')</td></tr>';
+ }).join('');
+}
+el('winner').textContent='По macro-F1 на валидации выбрана '+D.best+'. Тестовые ответы не участвовали в выборе весов.';
+el('grid').innerHTML=D.models.map(r=>'<tr class="'+(r.name===D.best?'best':'')+'"><td><button>'+r.name+'</button></td><td>'+r.epoch+' / '+r.history.length+'</td><td>'+fmt(r.val.macro_f1)+'</td><td>'+fmt(r.test.macro_f1)+'</td><td>'+pct(r.test.accuracy)+'</td><td>'+fmt(r.test.rare_f1)+'</td><td>'+r.seconds.toFixed(1)+'</td><td>'+Math.round(r.peak_mib)+'</td></tr>').join('');
+el('grid').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.textContent));
+cls.onchange=gallery;model.onchange=()=>select(model.value);
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const im=await createImageBitmap(f),ctx=el('photo').getContext('2d');ctx.drawImage(im,0,0,32,32);im.close();
+ pixels=ctx.getImageData(0,0,32,32).data.filter((_,i)=>i%4!==3);truth=null;
+ el('pics').querySelectorAll('button').forEach(b=>b.classList.remove('active'));classify();e.target.value='';
+};
+select(D.best);gallery();
+</script></html>

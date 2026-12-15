@@ -1,0 +1,8 @@
+numpy==2.4.4
+pillow==12.2.0
+pyarrow==26.0.1
+scikit-learn==1.8.0
+matplotlib==3.10.9
+mlx==0.32.5
+mlx-metal==0.32.5
+python-docx==1.2.0
